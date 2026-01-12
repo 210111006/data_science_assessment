@@ -1,0 +1,19 @@
+import sys
+
+def solve_maximum_signal_strength():
+    data = sys.stdin.read().split()
+    n = int(data[0])
+    readings = list(map(int, data[1:n+1]))
+    k = int(data[n+1])
+
+    current_sum = sum(readings[:k])
+    max_sum = current_sum
+
+    for i in range(k, n):
+        current_sum += readings[i] - readings[i - k]
+        max_sum = max(max_sum, current_sum)
+
+    print(max_sum)
+
+if __name__ == "__main__":
+    solve_maximum_signal_strength()

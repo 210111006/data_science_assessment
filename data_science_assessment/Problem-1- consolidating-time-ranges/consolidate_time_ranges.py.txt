@@ -1,0 +1,23 @@
+import sys
+
+def consolidate_time_ranges():
+    n = int(sys.stdin.readline().strip())
+    ranges = []
+
+    for _ in range(n):
+        ranges.append(list(map(int, sys.stdin.readline().split())))
+
+    ranges.sort(key=lambda x: x[0])
+    merged = []
+
+    for r in ranges:
+        if not merged or r[0] > merged[-1][1]:
+            merged.append(r)
+        else:
+            merged[-1][1] = max(merged[-1][1], r[1])
+
+    for start, end in merged:
+        print(start, end)
+
+if __name__ == "__main__":
+    consolidate_time_ranges()
